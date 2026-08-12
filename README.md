@@ -30,10 +30,8 @@ Repository layout
 
 - `chatflows_and_workflows/`
   - contains YAML definitions for chatflows / workflows that wire together start/code/LLM/http-request/tool/answer nodes.
-  - `flows/` — intended for production or logically organized flows.
-  - `tests/` — demo and test flows used during development and QA.
   - Example files and their intent:
-    - `spec plugin test.yml` — integration example for plugin wiring and file handling (a copy was placed in `tests/spec-plugin-test.yml`).
+    - `spec plugin test.yml` — integration example for plugin wiring and file handling.
     - `spec test.yml` — plugin test that posts audio payloads to an HTTP analyser.
     - `spectrogram.yml` — audio pre-processing pipeline creating spectrograms for further analysis.
     - `Swear identifier.yml` — LLM-driven detection of profanity; produces structured JSON report.
@@ -47,14 +45,9 @@ Repository layout
 - `sentences_api/`
   - `main.py` — a small local service to test interactions with the `sentences` plugin and to expose minimal endpoints for development.
   - `start_server.sh` — simple helper script to run the local test server.
-
-- `sentences_db/`
-  - `docker-compose.yml` — docker compose to run a local Postgres instance for tests.
-  - `init.sql` — DB schema and seed SQL used by the `sentences` plugin.
-
-Why this layout
-----------------
-The structure groups platform integrations (`plugins/`) separately from orchestration definitions (`chatflows_and_workflows/`) and local dev/testing infrastructure (`sentences_api/`, `sentences_db/`). This makes it straightforward to develop or test a plugin in isolation and then wire it into flows.
+  - `sentences_db/`
+    - `docker-compose.yml` — docker compose to run a local Postgres instance for tests.
+    - `init.sql` — DB schema and seed SQL used by the `sentences` plugin.
 
 How each plugin is typically used
 --------------------------------
@@ -100,15 +93,10 @@ docker compose up -d
 Notes and best practices
 ------------------------
 
-- Keep large model artifacts (in `tts/work/models`) out of Git history; use `.gitignore` and external storage for checkpoints.
 - Do not store secrets (API keys) in YAML files; use environment variables or Dify workspace secrets.
 - When renaming or moving workflow YAMLs, update any external references used by dashboards or automation scripts.
 
-Next steps I can take
----------------------
+License
+------------------------
 
-- Commit this README change to git with a clear message.
-- Move/rename remaining workflow YAMLs into `flows/` and `tests/` consistently.
-- Add `CONTRIBUTING.md` and developer notes for adding new plugins or flows.
-
-Tell me which of the next steps you'd like me to perform (commit, move files, add CONTRIBUTING.md). 
+This project is intended for educational and research purposes.
