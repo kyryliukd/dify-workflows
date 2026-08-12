@@ -1,0 +1,21 @@
+identity:
+  name: "query_select"
+  author: "dmytro"
+  label:
+    en_US: "query_select"
+description:
+  human:
+    en_US: "Execute SELECT query and return data"
+  llm: "Execute SELECT SQL query to read data from database. Returns array of rows"
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: SELECT Query
+    human_description:
+      en_US: "SELECT SQL query (e.g., SELECT * FROM sentences WHERE user_id = '123')"
+    form: llm
+extra:
+  python:
+    source: tools/query_select.py

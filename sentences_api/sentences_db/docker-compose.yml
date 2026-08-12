@@ -1,0 +1,19 @@
+services:
+  my_postgres:
+    image: postgres:16
+    container_name: my_postgres
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - my_pg_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: mydb
+
+volumes:
+  my_pg_data:

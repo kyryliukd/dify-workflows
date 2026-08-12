@@ -1,0 +1,485 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: test swears
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: bowenliang123/md_exporter:3.6.9@3f027d63e80b44d5d5a9f706871afaef37905b8f8a89a2d152dc530211a8acb1
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: dmytro/sentences:0.0.1@20ecb85a7a7bca659139c2d107b29434546de4ff4dcbba189403b08d70852845
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 4522d3c5-ff5a-43cc-bc6f-74a165ef4b49
+    name: API_KEY
+    selector:
+    - env
+    - API_KEY
+    value: app-fzzaYeYgNVISWGZCzM4S61gF
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1777117152383-source-1777117197674-target
+      source: '1777117152383'
+      sourceHandle: source
+      target: '1777117197674'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1777117197674-source-1777121533641-target
+      source: '1777117197674'
+      sourceHandle: source
+      target: '1777121533641'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1777121533641-source-1777302196781-target
+      source: '1777121533641'
+      sourceHandle: source
+      target: '1777302196781'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1777302196781-source-answer-target
+      source: '1777302196781'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1777121533641-source-1777896800326-target
+      source: '1777121533641'
+      sourceHandle: source
+      target: '1777896800326'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: text
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: text
+      height: 108
+      id: '1777117152383'
+      position:
+        x: -2
+        y: 217
+      positionAbsolute:
+        x: -2
+        y: 217
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 'Загальний розказ:
+
+          {{#1777121533641.overall#}}
+
+
+          Table:
+
+          {{#1777121533641.md_text#}}
+
+
+          Csv:
+
+          {{#1777302196781.files#}}
+
+          '
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 154
+      id: answer
+      position:
+        x: 1274.676427884149
+        y: 212
+      positionAbsolute:
+        x: 1274.676427884149
+        y: 212
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        authorization:
+          config:
+            api_key: '{{#env.API_KEY#}}'
+            type: bearer
+          type: api-key
+        body:
+          data:
+          - id: key-value-514
+            key: ''
+            type: text
+            value: '{
+
+              "inputs": {
+
+              "text": {{#1777117152383.text#}}
+
+              },
+
+              "response_mode": "blocking",
+
+              "user": "abc-123"
+
+              }'
+          type: json
+        headers: ''
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP Request
+        type: http-request
+        url: http://api:5001/v1/workflows/run
+        variables: []
+      height: 136
+      id: '1777117197674'
+      position:
+        x: 327
+        y: 212
+      positionAbsolute:
+        x: 327
+        y: 212
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "import json\nimport io\n\ndef main(body: str):\n    data = json.loads(body)\n\
+          \n    result_str = data[\"data\"][\"outputs\"][\"swears_report\"]\n    result\
+          \ = json.loads(result_str)\n\n    overall = result.get(\"overall\", \"\"\
+          )\n    detailed = result.get(\"detailed\", [])\n\n    output = io.StringIO()\n\
+          \n    # header\n    output.write(\"| sentence | word | directed_at_person\
+          \ | person_name |\\n\")\n    output.write(\"|----------|------|--------------------|-------------|\\\
+          n\")\n\n    # rows\n    for item in detailed:\n        sentence = item.get(\"\
+          sentence\", \"\").replace(\"|\", \" \")\n        word = item.get(\"word\"\
+          , \"\").replace(\"|\", \" \")\n        directed = item.get(\"directed_at_person\"\
+          , False)\n        person = item.get(\"person_name\") or \"\"\n\n       \
+          \ output.write(f\"| {sentence} | {word} | {directed} | {person} |\\n\")\n\
+          \n    md_table = output.getvalue()\n\n    return {\n        \"overall\"\
+          : overall,\n        \"md_text\": md_table,\n        \"detailed\": json.dumps(detailed,\
+          \ ensure_ascii=False)\n    }"
+        code_language: python3
+        outputs:
+          detailed:
+            children: null
+            type: string
+          md_text:
+            children: null
+            type: string
+          overall:
+            children: null
+            type: string
+        selected: false
+        title: Code
+        type: code
+        variables:
+        - value_selector:
+          - '1777117197674'
+          - body
+          value_type: string
+          variable: body
+      height: 51
+      id: '1777121533641'
+      position:
+        x: 637
+        y: 212
+      positionAbsolute:
+        x: 637
+        y: 212
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Input text of single Markdown table
+            ja_JP: Input text of single Markdown table
+            pt_BR: Input text of single Markdown table
+            zh_Hans: 单个Markdown格式文本
+          label:
+            en_US: Markdown table text
+            ja_JP: Markdown table text
+            pt_BR: Markdown table text
+            zh_Hans: Markdown 表格文本
+          llm_description: ''
+          max: null
+          min: null
+          name: md_text
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional custom output file name, and the filename suffix is not
+              required.
+            ja_JP: Optional custom output file name, and the filename suffix is not
+              required.
+            pt_BR: Optional custom output file name, and the filename suffix is not
+              required.
+            zh_Hans: 可选的自定义输出文件名，后缀名无需指定
+          label:
+            en_US: Output Filename
+            ja_JP: Output Filename
+            pt_BR: Output Filename
+            zh_Hans: 输出文件名
+          llm_description: ''
+          max: null
+          min: null
+          name: output_filename
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          md_text: ''
+          output_filename: ''
+        plugin_id: bowenliang123/md_exporter
+        plugin_unique_identifier: bowenliang123/md_exporter:3.6.9@3f027d63e80b44d5d5a9f706871afaef37905b8f8a89a2d152dc530211a8acb1
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=729bc4a7-00f5-4d76-b9f9-5d9893b8abe2&filename=94713265c9473c3bd2bc8b0dd0794ad40955b7431610243bbd00ab02dae281cf.png
+        provider_id: bowenliang123/md_exporter/md_exporter
+        provider_name: bowenliang123/md_exporter/md_exporter
+        provider_type: builtin
+        selected: false
+        title: Markdown tables ⮕ CSV
+        tool_configurations: {}
+        tool_description: Generate CSV file from Markdown tables
+        tool_label: Markdown tables ⮕ CSV
+        tool_name: md_to_csv
+        tool_node_version: '2'
+        tool_parameters:
+          md_text:
+            type: mixed
+            value: '{{#1777121533641.md_text#}}'
+          output_filename:
+            type: mixed
+            value: swear_analysis
+        type: tool
+      height: 51
+      id: '1777302196781'
+      position:
+        x: 950.6301645002966
+        y: 212
+      positionAbsolute:
+        x: 950.6301645002966
+        y: 212
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_team_authorization: false
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Identifier for the user
+            ja_JP: Identifier for the user
+            pt_BR: Identifier for the user
+            zh_Hans: Identifier for the user
+          label:
+            en_US: User ID
+            ja_JP: User ID
+            pt_BR: User ID
+            zh_Hans: User ID
+          llm_description: ''
+          max: null
+          min: null
+          name: user_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON string containing array of sentence objects to save
+            ja_JP: JSON string containing array of sentence objects to save
+            pt_BR: JSON string containing array of sentence objects to save
+            zh_Hans: JSON string containing array of sentence objects to save
+          label:
+            en_US: Sentences Data (JSON string)
+            ja_JP: Sentences Data (JSON string)
+            pt_BR: Sentences Data (JSON string)
+            zh_Hans: Sentences Data (JSON string)
+          llm_description: ''
+          max: null
+          min: null
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          data: ''
+          user_id: ''
+        plugin_id: dmytro/sentences
+        plugin_unique_identifier: dmytro/sentences:0.0.1@20ecb85a7a7bca659139c2d107b29434546de4ff4dcbba189403b08d70852845
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=729bc4a7-00f5-4d76-b9f9-5d9893b8abe2&filename=f1441c071a96f87326f5eb2ae2bfc5a570e9260e7d2b74c2ac15df4037231c64.svg
+        provider_id: dmytro/sentences/sentences
+        provider_name: dmytro/sentences/sentences
+        provider_type: builtin
+        selected: false
+        title: sentences
+        tool_configurations: {}
+        tool_description: Save sentences with word context and person targeting info
+          to PostgreSQL database
+        tool_label: sentences
+        tool_name: sentences
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: '{{#1777121533641.detailed#}}'
+          user_id:
+            type: mixed
+            value: '{{#sys.user_id#}}'
+        type: tool
+      height: 51
+      id: '1777896800326'
+      position:
+        x: 950.6301645002966
+        y: 302
+      positionAbsolute:
+        x: 950.6301645002966
+        y: 302
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -310.571625192021
+      y: 30.41088720741996
+      zoom: 0.8705505632961247
+  rag_pipeline_variables: []

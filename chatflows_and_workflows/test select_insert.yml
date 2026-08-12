@@ -1,0 +1,414 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: test select/insert
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: dmytro/sentences:0.0.1@6d95c00fb07bad96d5bc6fb267547665da20f9b0a3599a46b03729cee246d449
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1778079490146-source-answer-target
+      source: '1778079490146'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1778071710435-source-1778081400622-target
+      source: '1778071710435'
+      sourceHandle: source
+      target: '1778081400622'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1778081400622-true-1778083576443-target
+      source: '1778081400622'
+      sourceHandle: 'true'
+      target: '1778083576443'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1778083576443-source-1778079490146-target
+      source: '1778083576443'
+      sourceHandle: source
+      target: '1778079490146'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1778081400622-false-1778083586663-target
+      source: '1778081400622'
+      sourceHandle: 'false'
+      target: '1778083586663'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1778083586663-source-1778082002112-target
+      source: '1778083586663'
+      sourceHandle: source
+      target: '1778082002112'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - default: '1'
+          hint: ''
+          label: number
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: number
+      height: 108
+      id: '1778071710435'
+      position:
+        x: -230.97539553864476
+        y: 276.68049208922713
+      positionAbsolute:
+        x: -230.97539553864476
+        y: 276.68049208922713
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 'Text massage:
+
+          {{#1778083576443.text#}}
+
+
+          Table:
+
+          {{#1778079490146.result#}}
+
+          '
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 119
+      id: answer
+      position:
+        x: 1157.1121265723664
+        y: 265.124428803044
+      positionAbsolute:
+        x: 1157.1121265723664
+        y: 265.124428803044
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "from typing import Any\n\ndef main(json_massage: list[dict[str, Any]]):\n\
+          \    rows = json_massage[0][\"rows\"]\n\n    if not rows:\n        return\
+          \ {\"result\": \"No data\"}\n\n    # Заголовки (беремо ключі з першого елемента)\n\
+          \    headers = rows[0].keys()\n\n    # Формуємо header\n    header_row =\
+          \ \"| \" + \" | \".join(headers) + \" |\"\n    separator_row = \"| \" +\
+          \ \" | \".join([\"---\"] * len(headers)) + \" |\"\n\n    # Формуємо рядки\n\
+          \    data_rows = []\n    for row in rows:\n        values = []\n       \
+          \ for h in headers:\n            val = row.get(h)\n            if val is\
+          \ None:\n                val = \"\"\n            values.append(str(val))\n\
+          \        data_rows.append(\"| \" + \" | \".join(values) + \" |\")\n\n  \
+          \  # Склеюємо все\n    markdown_table = \"\\n\".join([header_row, separator_row]\
+          \ + data_rows)\n\n    return {\n        \"result\": markdown_table,\n  \
+          \  }"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: Code
+        type: code
+        variables:
+        - value_selector:
+          - '1778083576443'
+          - json
+          value_type: array[object]
+          variable: json_massage
+      height: 51
+      id: '1778079490146'
+      position:
+        x: 807.373286409132
+        y: 265.124428803044
+      positionAbsolute:
+        x: 807.373286409132
+        y: 265.124428803044
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '='
+            id: cefa9112-c36b-423f-963e-8e3ca1cfdb58
+            value: '1'
+            varType: number
+            variable_selector:
+            - '1778071710435'
+            - number
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: IF/ELSE
+        type: if-else
+      height: 123
+      id: '1778081400622'
+      position:
+        x: 107.02460446135527
+        y: 265.124428803044
+      positionAbsolute:
+        x: 107.02460446135527
+        y: 265.124428803044
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: 'Text massage:
+
+          {{#1778083586663.text#}}'
+        selected: false
+        title: Answer 2
+        type: answer
+        variables: []
+      height: 101
+      id: '1778082002112'
+      position:
+        x: 807.373286409132
+        y: 390.124428803044
+      positionAbsolute:
+        x: 807.373286409132
+        y: 390.124428803044
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: SELECT SQL query (e.g., SELECT * FROM sentences WHERE user_id =
+              '123')
+            ja_JP: SELECT SQL query (e.g., SELECT * FROM sentences WHERE user_id =
+              '123')
+            pt_BR: SELECT SQL query (e.g., SELECT * FROM sentences WHERE user_id =
+              '123')
+            zh_Hans: SELECT SQL query (e.g., SELECT * FROM sentences WHERE user_id
+              = '123')
+          label:
+            en_US: SELECT Query
+            ja_JP: SELECT Query
+            pt_BR: SELECT Query
+            zh_Hans: SELECT Query
+          llm_description: ''
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          query: ''
+        plugin_id: dmytro/sentences
+        plugin_unique_identifier: dmytro/sentences:0.0.1@6d95c00fb07bad96d5bc6fb267547665da20f9b0a3599a46b03729cee246d449
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=729bc4a7-00f5-4d76-b9f9-5d9893b8abe2&filename=f1441c071a96f87326f5eb2ae2bfc5a570e9260e7d2b74c2ac15df4037231c64.svg
+        provider_id: dmytro/sentences/sentences
+        provider_name: dmytro/sentences/sentences
+        provider_type: builtin
+        selected: false
+        title: query_select
+        tool_configurations: {}
+        tool_description: Execute SELECT query and return data
+        tool_label: query_select
+        tool_name: query_select
+        tool_node_version: '2'
+        tool_parameters:
+          query:
+            type: mixed
+            value: select * from test
+        type: tool
+      height: 51
+      id: '1778083576443'
+      position:
+        x: 450.02460446135524
+        y: 265.124428803044
+      positionAbsolute:
+        x: 450.02460446135524
+        y: 265.124428803044
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: INSERT, UPDATE, DELETE, CREATE, DROP, or ALTER query
+            ja_JP: INSERT, UPDATE, DELETE, CREATE, DROP, or ALTER query
+            pt_BR: INSERT, UPDATE, DELETE, CREATE, DROP, or ALTER query
+            zh_Hans: INSERT, UPDATE, DELETE, CREATE, DROP, or ALTER query
+          label:
+            en_US: SQL Query
+            ja_JP: SQL Query
+            pt_BR: SQL Query
+            zh_Hans: SQL Query
+          llm_description: ''
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          query: ''
+        plugin_id: dmytro/sentences
+        plugin_unique_identifier: dmytro/sentences:0.0.1@6d95c00fb07bad96d5bc6fb267547665da20f9b0a3599a46b03729cee246d449
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=729bc4a7-00f5-4d76-b9f9-5d9893b8abe2&filename=f1441c071a96f87326f5eb2ae2bfc5a570e9260e7d2b74c2ac15df4037231c64.svg
+        provider_id: dmytro/sentences/sentences
+        provider_name: dmytro/sentences/sentences
+        provider_type: builtin
+        selected: false
+        title: query_execute
+        tool_configurations: {}
+        tool_description: Execute INSERT/UPDATE/DELETE/CREATE/DROP queries
+        tool_label: query_execute
+        tool_name: query_execute
+        tool_node_version: '2'
+        tool_parameters:
+          query:
+            type: mixed
+            value: 'UPDATE test
+
+              SET age = age + 1;'
+        type: tool
+      height: 51
+      id: '1778083586663'
+      position:
+        x: 450.02460446135524
+        y: 383.124428803044
+      positionAbsolute:
+        x: 450.02460446135524
+        y: 383.124428803044
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -277.61212657236615
+      y: -59.62442880304394
+      zoom: 0.9999999999999999
+  rag_pipeline_variables: []

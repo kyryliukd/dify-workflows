@@ -1,0 +1,28 @@
+identity:
+  name: "tts"
+  author: "dmytro"
+  label:
+    en_US: "tts"
+    zh_Hans: "tts"
+    pt_BR: "tts"
+    ja_JP: "tts"
+description:
+  human:
+    en_US: "Create speech from text"
+    zh_Hans: "Create speech from text"
+    pt_BR: "Create speech from text"
+    ja_JP: "Create speech from text"
+  llm: "Create speech from text"
+parameters:
+  - name: phonemes
+    type: string
+    required: true
+    label:
+      en_US: Phonemes
+    human_description:
+      en_US: Python array of phonemes
+    llm_description: Python array of phonemes
+    form: llm
+extra:
+  python:
+    source: tools/tts.py

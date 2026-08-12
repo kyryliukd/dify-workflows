@@ -1,0 +1,28 @@
+identity:
+  name: "upload_files_plugin"
+  author: "dmytro"
+  label:
+    en_US: "upload_files_plugin"
+    zh_Hans: "upload_files_plugin"
+    pt_BR: "upload_files_plugin"
+    ja_JP: "upload_files_plugin"
+description:
+  human:
+    en_US: "Upload zip files into Dify knowledge base"
+    zh_Hans: "Upload zip files into Dify knowledge base"
+    pt_BR: "Upload zip files into Dify knowledge base"
+    ja_JP: "Upload zip files into Dify knowledge base"
+  llm: "Upload zip files into Dify knowledge base"
+parameters:
+  - name: files_json
+    type: string
+    required: true
+    label:
+      en_US: Files JSON
+    human_description:
+      en_US: JSON string with files
+    llm_description: JSON string with files metadata
+    form: llm
+extra:
+  python:
+    source: tools/upload_files_plugin.py

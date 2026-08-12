@@ -1,0 +1,28 @@
+identity:
+  name: "audio-analyser"
+  author: "dmytro"
+  label:
+    en_US: "audio-analyser"
+    zh_Hans: "audio-analyser"
+    pt_BR: "audio-analyser"
+    ja_JP: "audio-analyser"
+description:
+  human:
+    en_US: "Analyse audio files from Dify"
+    zh_Hans: "Analyse audio files from Dify"
+    pt_BR: "Analyse audio files from Dify"
+    ja_JP: "Analyse audio files from Dify"
+  llm: "Analyse audio files from Dify"
+parameters:
+  - name: payload
+    type: string
+    required: true
+    label:
+      en_US: Payload
+    human_description:
+      en_US: JSON string payload
+    llm_description: JSON string payload
+    form: llm
+extra:
+  python:
+    source: tools/audio-analyser.py

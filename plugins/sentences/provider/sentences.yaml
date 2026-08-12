@@ -1,0 +1,52 @@
+identity:
+  author: "dmytro"
+  name: "sentences"
+  label:
+    en_US: "sentences"
+    zh_Hans: "sentences"
+    pt_BR: "sentences"
+    ja_JP: "sentences"
+  description:
+    en_US: "Save sentences with word context and person targeting info to PostgreSQL database"
+    zh_Hans: "Save sentences with word context and person targeting info to PostgreSQL database"
+    pt_BR: "Save sentences with word context and person targeting info to PostgreSQL database"
+    ja_JP: "Save sentences with word context and person targeting info to PostgreSQL database"
+  icon: "icon.svg"
+credentials_for_provider:
+  db_host:
+    type: text-input
+    required: true
+    default: 172.27.91.15
+    label:
+      en_US: Database Host
+  db_port:
+    type: text-input
+    required: true
+    default: "5433"
+    label:
+      en_US: Database Port
+  db_name:
+    type: text-input
+    required: true
+    default: mydb
+    label:
+      en_US: Database Name
+  db_user:
+    type: text-input
+    required: true
+    default: user
+    label:
+      en_US: Database User
+  db_password:
+    type: secret-input
+    required: true
+    default: pass
+    label:
+      en_US: Database Password
+tools:
+  - tools/sentences.yaml
+  - tools/query_select.yaml
+  - tools/query_execute.yaml
+extra:
+  python:
+    source: provider/sentences.py

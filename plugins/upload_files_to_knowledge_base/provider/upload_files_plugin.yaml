@@ -1,0 +1,41 @@
+identity:
+  author: "dmytro"
+  name: "upload_files_plugin"
+  label:
+    en_US: "upload_files_plugin"
+    zh_Hans: "upload_files_plugin"
+    pt_BR: "upload_files_plugin"
+    ja_JP: "upload_files_plugin"
+  description:
+    en_US: "Upload zip files into Dify knowledge base"
+    zh_Hans: "Upload zip files into Dify knowledge base"
+    pt_BR: "Upload zip files into Dify knowledge base"
+    ja_JP: "Upload zip files into Dify knowledge base"
+  icon: "icon.svg"
+credentials_for_provider:
+  dify_base_url:
+    type: text-input
+    required: true
+    default: http://172.27.91.15
+    label:
+      en_US: Dify Base URL
+      uk_UA: Base URL Dify
+  dataset_id:
+    type: text-input
+    required: true
+    default: 1e8c4580-0fa4-46da-b637-6d7958796a31
+    label:
+      en_US: Dataset ID
+      uk_UA: ID датасету
+  dataset_api_key:
+    type: text-input
+    required: true
+    default: dataset-a0azCuBFxtGwTl8wWMnQKPqb
+    label:
+      en_US: Dataset API Key
+      uk_UA: API ключ датасету
+tools:
+  - tools/upload_files_plugin.yaml
+extra:
+  python:
+    source: provider/upload_files_plugin.py

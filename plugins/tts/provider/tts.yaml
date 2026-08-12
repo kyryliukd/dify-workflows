@@ -1,0 +1,26 @@
+identity:
+  author: "dmytro"
+  name: "tts"
+  label:
+    en_US: "tts"
+    zh_Hans: "tts"
+    pt_BR: "tts"
+    ja_JP: "tts"
+  description:
+    en_US: "Create speech from text"
+    zh_Hans: "Create speech from text"
+    pt_BR: "Create speech from text"
+    ja_JP: "Create speech from text"
+  icon: "icon.svg"
+credentials_for_provider:
+  dify_base_url:
+    type: text-input
+    required: true
+    default: "http://172.27.91.15"
+    label:
+      en_US: Dify Base URL
+tools:
+  - tools/tts.yaml
+extra:
+  python:
+    source: provider/tts.py

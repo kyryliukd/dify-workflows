@@ -1,0 +1,26 @@
+identity:
+  author: "dmytro"
+  name: "audio-analyser"
+  label:
+    en_US: "audio-analyser"
+    zh_Hans: "audio-analyser"
+    pt_BR: "audio-analyser"
+    ja_JP: "audio-analyser"
+  description:
+    en_US: "Analyse audio files from Dify"
+    zh_Hans: "Analyse audio files from Dify"
+    pt_BR: "Analyse audio files from Dify"
+    ja_JP: "Analyse audio files from Dify"
+  icon: "icon.svg"
+credentials_for_provider:
+  dify_base_url:
+    type: text-input
+    required: true
+    default: "http://172.27.91.15"
+    label:
+      en_US: Dify Base URL
+tools:
+  - tools/audio-analyser.yaml
+extra:
+  python:
+    source: provider/audio-analyser.py

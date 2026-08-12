@@ -1,0 +1,21 @@
+identity:
+  name: "query_execute"
+  author: "dmytro"
+  label:
+    en_US: "query_execute"
+description:
+  human:
+    en_US: "Execute INSERT/UPDATE/DELETE/CREATE/DROP queries"
+  llm: "Execute non-SELECT SQL queries (INSERT, UPDATE, DELETE, CREATE, DROP, ALTER). Returns affected rows count or success message."
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: SQL Query
+    human_description:
+      en_US: "INSERT, UPDATE, DELETE, CREATE, DROP, or ALTER query"
+    form: llm
+extra:
+  python:
+    source: tools/query_execute.py

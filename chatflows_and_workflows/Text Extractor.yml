@@ -1,0 +1,800 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: Text Extractor
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.7.20@de0063a630a6d1b2c025fb84f3462ba5151fb60618309cd595c3f4711b1df847
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: bowenliang123/md_exporter:3.6.9@3f027d63e80b44d5d5a9f706871afaef37905b8f8a89a2d152dc530211a8acb1
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: dmytro/sentences:0.0.1@20ecb85a7a7bca659139c2d107b29434546de4ff4dcbba189403b08d70852845
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 82334bbf-b326-4c72-8e0f-a662d1aba2d5
+    name: API_KEY
+    selector:
+    - env
+    - API_KEY
+    value: app-fzzaYeYgNVISWGZCzM4S61gF
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: llm-source-1776967667799-target
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: '1776967667799'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1777053978093-false-1777054277130-target
+      selected: false
+      source: '1777053978093'
+      sourceHandle: 'false'
+      target: '1777054277130'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1776959617718-source-1777053978093-target
+      selected: false
+      source: '1776959617718'
+      sourceHandle: source
+      target: '1777053978093'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1777053978093-true-llm-target
+      source: '1777053978093'
+      sourceHandle: 'true'
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1776967667799-false-1776967790624-target
+      source: '1776967667799'
+      sourceHandle: 'false'
+      target: '1776967790624'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1776967667799-true-1777067290753-target
+      source: '1776967667799'
+      sourceHandle: 'true'
+      target: '1777067290753'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1777067290753-source-answer-target
+      source: '1777067290753'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: http-request
+      id: 1776967667799-true-1777124009909-target
+      source: '1776967667799'
+      sourceHandle: 'true'
+      target: '1777124009909'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1777124009909-source-1777124215507-target
+      source: '1777124009909'
+      sourceHandle: source
+      target: '1777124215507'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1777124215507-source-1777304148255-target
+      source: '1777124215507'
+      sourceHandle: source
+      target: '1777304148255'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1777304148255-source-answer-target
+      source: '1777304148255'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1777124215507-source-1777897900439-target
+      source: '1777124215507'
+      sourceHandle: source
+      target: '1777897900439'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: image_input
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: image_input
+        - default: ukrainian
+          hint: ''
+          label: output_language
+          max_length: 25
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: output_language
+      height: 134
+      id: '1776959617718'
+      position:
+        x: -892.6396893505066
+        y: 250.44393671381692
+      positionAbsolute:
+        x: -892.6396893505066
+        y: 250.44393671381692
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: b92c7573-dfd4-4099-b5c6-4d5b64889356
+          role: system
+          text: 'You are a handwritten text recognition system.
+
+
+            Task:
+
+            Read the text from the image (Ukrainian language)
+
+            Reconstruct it as accurately as possible (without guessing)
+
+            If the text is unreadable — return an empty text so that it is considered
+            empty.
+
+
+            Output ONLY the text without explanations.'
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        structured_output_enabled: false
+        title: Text extractor
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1776959617718'
+            - image_input
+          enabled: true
+      height: 87
+      id: llm
+      position:
+        x: -254.70082139872457
+        y: 253.80272952028258
+      positionAbsolute:
+        x: -254.70082139872457
+        y: 253.80272952028258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: 'Text:
+
+          {{#1777067290753.text#}}
+
+
+          Swear words:
+
+          {{#1777124215507.overall#}}
+
+
+          Swear table:
+
+          {{#1777124215507.md_text#}}
+
+
+          {{#1777304148255.files#}}'
+        selected: false
+        title: Text and swears
+        type: answer
+        variables: []
+      height: 156
+      id: answer
+      position:
+        x: 1379.7443619499593
+        y: 102.5469241348865
+      positionAbsolute:
+        x: 1379.7443619499593
+        y: 102.5469241348865
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: dcc02d94-3e07-4521-9524-edc5b979d498
+            value: ''
+            varType: string
+            variable_selector:
+            - llm
+            - text
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: Is text not empty
+        type: if-else
+      height: 123
+      id: '1776967667799'
+      position:
+        x: 55.004684234236635
+        y: 253.80272952028258
+      positionAbsolute:
+        x: 55.004684234236635
+        y: 253.80272952028258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: There is no text in the image.
+        selected: false
+        title: Empty text
+        type: answer
+        variables: []
+      height: 99
+      id: '1776967790624'
+      position:
+        x: 444.94527044321507
+        y: 469.83407848666394
+      positionAbsolute:
+        x: 444.94527044321507
+        y: 469.83407848666394
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: end with
+            id: 68c3be7a-7cb4-4e2e-be9c-ed4528add3d0
+            value: jpeg
+            varType: string
+            variable_selector:
+            - '1776959617718'
+            - image_input
+            - mime_type
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: Is jpg
+        type: if-else
+      height: 147
+      id: '1777053978093'
+      position:
+        x: -596.5371891644659
+        y: 259.0260329000593
+      positionAbsolute:
+        x: -596.5371891644659
+        y: 259.0260329000593
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: This is NOT jpg image. Send jpg image in order to analyze it.
+        selected: false
+        title: Not jpg
+        type: answer
+        variables: []
+      height: 115
+      id: '1777054277130'
+      position:
+        x: -254.70082139872457
+        y: 437.81805243183317
+      positionAbsolute:
+        x: -254.70082139872457
+        y: 437.81805243183317
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gemini-3.1-flash-lite-preview
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: c47c9ca0-aa1e-45dd-9cfb-4b9888751baf
+          role: system
+          text: 'You are a professional translator.
+
+
+            Task:
+
+            Translate the given text into the following language: {{#1776959617718.output_language#}}.
+            If the text is already in the target language, return it unchanged without
+            modification.
+
+
+            Requirements:
+
+            - Preserve the original meaning accurately
+
+            - Keep the tone and style of the original text
+
+            - Make the translation sound natural for a native speaker
+
+            - Do not add explanations or comments
+
+            - Output only the translated text
+
+            - If the text is already in the target language, return it unchanged
+
+
+            Text:
+
+            {{#llm.text#}}'
+        selected: false
+        title: Translator
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1777067290753'
+      position:
+        x: 444.94527044321507
+        y: 102.5469241348865
+      positionAbsolute:
+        x: 444.94527044321507
+        y: 102.5469241348865
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        authorization:
+          config:
+            api_key: '{{#env.API_KEY#}}'
+            type: bearer
+          type: api-key
+        body:
+          data:
+          - id: key-value-134
+            key: ''
+            type: text
+            value: "{\n  \"inputs\": {\n    \"text\": {{#llm.text#}}\n  },\n  \"response_mode\"\
+              : \"blocking\",\n  \"user\": \"abc-123\"\n}"
+          type: json
+        headers: ''
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: Swear identifier
+        type: http-request
+        url: http://api:5001/v1/workflows/run
+        variables: []
+      height: 136
+      id: '1777124009909'
+      position:
+        x: 444.94527044321507
+        y: 259.0260329000593
+      positionAbsolute:
+        x: 444.94527044321507
+        y: 259.0260329000593
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "import json\nimport io\n\ndef main(body: str):\n    data = json.loads(body)\n\
+          \n    result_str = data[\"data\"][\"outputs\"][\"swears_report\"]\n    result\
+          \ = json.loads(result_str)\n\n    overall = result.get(\"overall\", \"\"\
+          )\n    detailed = result.get(\"detailed\", [])\n\n    output = io.StringIO()\n\
+          \n    # header\n    output.write(\"| sentence | word | directed_at_person\
+          \ | person_name |\\n\")\n    output.write(\"|----------|------|--------------------|-------------|\\\
+          n\")\n\n    # rows\n    for item in detailed:\n        sentence = item.get(\"\
+          sentence\", \"\").replace(\"|\", \" \")\n        word = item.get(\"word\"\
+          , \"\").replace(\"|\", \" \")\n        directed = item.get(\"directed_at_person\"\
+          , False)\n        person = item.get(\"person_name\") or \"\"\n\n       \
+          \ output.write(f\"| {sentence} | {word} | {directed} | {person} |\\n\")\n\
+          \n    md_table = output.getvalue()\n\n    return {\n        \"overall\"\
+          : overall,\n        \"md_text\": md_table,\n        \"detailed\": json.dumps(detailed,\
+          \ ensure_ascii=False)\n    }"
+        code_language: python3
+        outputs:
+          detailed:
+            children: null
+            type: string
+          md_text:
+            children: null
+            type: string
+          overall:
+            children: null
+            type: string
+        selected: false
+        title: Extract output
+        type: code
+        variables:
+        - value_selector:
+          - '1777124009909'
+          - body
+          value_type: string
+          variable: body
+      height: 51
+      id: '1777124215507'
+      position:
+        x: 751.2233020863068
+        y: 259.0260329000593
+      positionAbsolute:
+        x: 751.2233020863068
+        y: 259.0260329000593
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Input text of single Markdown table
+            ja_JP: Input text of single Markdown table
+            pt_BR: Input text of single Markdown table
+            zh_Hans: 单个Markdown格式文本
+          label:
+            en_US: Markdown table text
+            ja_JP: Markdown table text
+            pt_BR: Markdown table text
+            zh_Hans: Markdown 表格文本
+          llm_description: ''
+          max: null
+          min: null
+          name: md_text
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional custom output file name, and the filename suffix is not
+              required.
+            ja_JP: Optional custom output file name, and the filename suffix is not
+              required.
+            pt_BR: Optional custom output file name, and the filename suffix is not
+              required.
+            zh_Hans: 可选的自定义输出文件名，后缀名无需指定
+          label:
+            en_US: Output Filename
+            ja_JP: Output Filename
+            pt_BR: Output Filename
+            zh_Hans: 输出文件名
+          llm_description: ''
+          max: null
+          min: null
+          name: output_filename
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          md_text: ''
+          output_filename: ''
+        plugin_id: bowenliang123/md_exporter
+        plugin_unique_identifier: bowenliang123/md_exporter:3.6.9@3f027d63e80b44d5d5a9f706871afaef37905b8f8a89a2d152dc530211a8acb1
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=729bc4a7-00f5-4d76-b9f9-5d9893b8abe2&filename=94713265c9473c3bd2bc8b0dd0794ad40955b7431610243bbd00ab02dae281cf.png
+        provider_id: bowenliang123/md_exporter/md_exporter
+        provider_name: bowenliang123/md_exporter/md_exporter
+        provider_type: builtin
+        selected: false
+        title: Create CSV
+        tool_configurations: {}
+        tool_description: Generate CSV file from Markdown tables
+        tool_label: Markdown tables ⮕ CSV
+        tool_name: md_to_csv
+        tool_node_version: '2'
+        tool_parameters:
+          md_text:
+            type: mixed
+            value: '{{#1777124215507.md_text#}}'
+          output_filename:
+            type: mixed
+            value: swear_analysis
+        type: tool
+      height: 51
+      id: '1777304148255'
+      position:
+        x: 1046.9452704432153
+        y: 259.0260329000593
+      positionAbsolute:
+        x: 1046.9452704432153
+        y: 259.0260329000593
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Identifier for the user
+            ja_JP: Identifier for the user
+            pt_BR: Identifier for the user
+            zh_Hans: Identifier for the user
+          label:
+            en_US: User ID
+            ja_JP: User ID
+            pt_BR: User ID
+            zh_Hans: User ID
+          llm_description: ''
+          max: null
+          min: null
+          name: user_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON string containing array of sentence objects to save
+            ja_JP: JSON string containing array of sentence objects to save
+            pt_BR: JSON string containing array of sentence objects to save
+            zh_Hans: JSON string containing array of sentence objects to save
+          label:
+            en_US: Sentences Data (JSON string)
+            ja_JP: Sentences Data (JSON string)
+            pt_BR: Sentences Data (JSON string)
+            zh_Hans: Sentences Data (JSON string)
+          llm_description: ''
+          max: null
+          min: null
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          data: ''
+          user_id: ''
+        plugin_id: dmytro/sentences
+        plugin_unique_identifier: dmytro/sentences:0.0.1@20ecb85a7a7bca659139c2d107b29434546de4ff4dcbba189403b08d70852845
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=729bc4a7-00f5-4d76-b9f9-5d9893b8abe2&filename=f1441c071a96f87326f5eb2ae2bfc5a570e9260e7d2b74c2ac15df4037231c64.svg
+        provider_id: dmytro/sentences/sentences
+        provider_name: dmytro/sentences/sentences
+        provider_type: builtin
+        selected: false
+        title: sentences
+        tool_configurations: {}
+        tool_description: Save sentences with word context and person targeting info
+          to PostgreSQL database
+        tool_label: sentences
+        tool_name: sentences
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: '{{#1777124215507.detailed#}}'
+          user_id:
+            type: mixed
+            value: '{{#sys.user_id#}}'
+        type: tool
+      height: 51
+      id: '1777897900439'
+      position:
+        x: 1046.9452704432153
+        y: 349.0260329000593
+      positionAbsolute:
+        x: 1046.9452704432153
+        y: 349.0260329000593
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -435.97261661068796
+      y: 105.17101802812823
+      zoom: 0.7578582832551992
+  rag_pipeline_variables: []

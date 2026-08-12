@@ -1,0 +1,35 @@
+version: 0.0.1
+type: plugin
+author: dmytro
+name: sentences
+label:
+  en_US: sentences
+  ja_JP: sentences
+  zh_Hans: sentences
+  pt_BR: sentences
+description:
+  en_US: Save sentences with word context and person targeting info to PostgreSQL database
+  ja_JP: Save sentences with word context and person targeting info to PostgreSQL database
+  zh_Hans: Save sentences with word context and person targeting info to PostgreSQL database
+  pt_BR: Save sentences with word context and person targeting info to PostgreSQL database
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/sentences.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2026-04-30T09:31:07.057146782+03:00
+privacy: PRIVACY.md
+verified: false

@@ -1,0 +1,248 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: spec plugin test
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1778686721258-source-1778784337003-target
+      source: '1778686721258'
+      sourceHandle: source
+      target: '1778784337003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1778784337003-source-1778934845944-target
+      source: '1778784337003'
+      sourceHandle: source
+      target: '1778934845944'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1778934845944-source-1778866054086-target
+      source: '1778934845944'
+      sourceHandle: source
+      target: '1778866054086'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - audio
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: audio_list
+          max_length: 5
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: audio_list
+      height: 108
+      id: '1778686721258'
+      position:
+        x: -131.21179896445744
+        y: 276
+      positionAbsolute:
+        x: -131.21179896445744
+        y: 276
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(file_list: list):\n\n    return {\n       \
+          \ \"result\": json.dumps(file_list, indent=2)\n    }"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: Dump
+        type: code
+        variables:
+        - value_selector:
+          - '1778686721258'
+          - audio_list
+          value_type: array[file]
+          variable: file_list
+      height: 51
+      id: '1778784337003'
+      position:
+        x: 177.6657901363202
+        y: 279.4238829405099
+      positionAbsolute:
+        x: 177.6657901363202
+        y: 279.4238829405099
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1778934845944.text#}}
+
+
+          {{#1778934845944.files#}}'
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 119
+      id: '1778866054086'
+      position:
+        x: 819.2889165612802
+        y: 274.8290895205218
+      positionAbsolute:
+        x: 819.2889165612802
+        y: 274.8290895205218
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_team_authorization: false
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON string payload
+            ja_JP: JSON string payload
+            pt_BR: JSON string payload
+            zh_Hans: JSON string payload
+          label:
+            en_US: Payload
+            ja_JP: Payload
+            pt_BR: Payload
+            zh_Hans: Payload
+          llm_description: JSON string payload
+          max: null
+          min: null
+          name: payload
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          payload: ''
+        plugin_id: dmytro/audio-analyser
+        plugin_unique_identifier: 729bc4a7-00f5-4d76-b9f9-5d9893b8abe2/audio-analyser:0.0.1@45e4f8d8db68c3f3c1e442fb1b0a29bb28db526c627bb637a30f838bab5076c8
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=729bc4a7-00f5-4d76-b9f9-5d9893b8abe2&filename=f1441c071a96f87326f5eb2ae2bfc5a570e9260e7d2b74c2ac15df4037231c64.svg
+        provider_id: dmytro/audio-analyser/audio-analyser
+        provider_name: dmytro/audio-analyser/audio-analyser
+        provider_type: builtin
+        selected: false
+        title: audio-analyser
+        tool_configurations: {}
+        tool_description: Analyse audio files from Dify
+        tool_label: audio-analyser
+        tool_name: audio-analyser
+        tool_node_version: '2'
+        tool_parameters:
+          payload:
+            type: mixed
+            value: '{{#1778784337003.result#}}'
+        type: tool
+      height: 63
+      id: '1778934845944'
+      position:
+        x: 489.0040753312935
+        y: 279.4238829405099
+      positionAbsolute:
+        x: 489.0040753312935
+        y: 279.4238829405099
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: 173.86622930812268
+      y: -11.050377208370776
+      zoom: 0.8705505632961248
+  rag_pipeline_variables: []

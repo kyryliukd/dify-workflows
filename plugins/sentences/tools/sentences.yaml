@@ -1,0 +1,39 @@
+identity:
+  name: "sentences"
+  author: "dmytro"
+  label:
+    en_US: "sentences"
+    zh_Hans: "sentences"
+    pt_BR: "sentences"
+    ja_JP: "sentences"
+description:
+  human:
+    en_US: "Save sentences with word context and person targeting info to PostgreSQL database"
+    zh_Hans: "Save sentences with word context and person targeting info to PostgreSQL database"
+    pt_BR: "Save sentences with word context and person targeting info to PostgreSQL database"
+    ja_JP: "Save sentences with word context and person targeting info to PostgreSQL database"
+  llm: "Save sentences with word context and person targeting info to PostgreSQL database"
+parameters:
+  - name: user_id
+    type: string
+    required: true
+    label:
+      en_US: User ID
+      zh_Hans: ""
+    human_description:
+      en_US: Identifier for the user
+      zh_Hans: ""
+    form: llm
+  - name: data
+    type: string
+    required: true
+    label:
+      en_US: Sentences Data (JSON string)
+      zh_Hans: ""
+    human_description:
+      en_US: JSON string containing array of sentence objects to save
+      zh_Hans: ""
+    form: llm
+extra:
+  python:
+    source: tools/sentences.py

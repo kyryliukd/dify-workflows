@@ -1,0 +1,35 @@
+version: 0.0.1
+type: plugin
+author: dmytro
+name: audio-analyser
+label:
+  en_US: audio-analyser
+  ja_JP: audio-analyser
+  zh_Hans: audio-analyser
+  pt_BR: audio-analyser
+description:
+  en_US: Analyse audio files from Dify
+  ja_JP: Analyse audio files from Dify
+  zh_Hans: Analyse audio files from Dify
+  pt_BR: Analyse audio files from Dify
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/audio-analyser.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2026-05-16T15:09:55.334767055+03:00
+privacy: PRIVACY.md
+verified: false

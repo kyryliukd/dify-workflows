@@ -1,0 +1,35 @@
+version: 0.0.1
+type: plugin
+author: dmytro
+name: upload_files_plugin
+label:
+  en_US: upload_files_plugin
+  ja_JP: upload_files_plugin
+  zh_Hans: upload_files_plugin
+  pt_BR: upload_files_plugin
+description:
+  en_US: Upload zip files into Dify knowledge base
+  ja_JP: Upload zip files into Dify knowledge base
+  zh_Hans: Upload zip files into Dify knowledge base
+  pt_BR: Upload zip files into Dify knowledge base
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/upload_files_plugin.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2026-05-12T21:31:24.545224273+03:00
+privacy: PRIVACY.md
+verified: false
